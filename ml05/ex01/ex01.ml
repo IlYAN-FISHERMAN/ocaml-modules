@@ -1,4 +1,16 @@
-module StringHashtbl = Hashtbl.Make(String)
+module Hashing = struct
+    type t = string
+    let equal t1 t2 = (t1 = t2)
+    let hash str =
+        let rec aux acc i =
+        if i < String.length str then
+            aux ((acc * 33) + int_of_char (str.[i])) (i + 1)
+        else
+            acc
+        in aux 5381 0
+end
+
+module StringHashtbl = Hashtbl.Make(Hashing)
 
 let () =
     let ht = StringHashtbl.create 5 in
